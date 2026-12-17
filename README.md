@@ -9,7 +9,7 @@ Small W7S example with a bundled Hono backend and a built React frontend.
 - `frontend/src`: React frontend source.
 - `frontend/dist`: generated static frontend served before backend fallback.
 - `frontend/CNAME`: custom-domain claim for `fullstack-example.w7s.io`.
-- `.github/workflows/deploy.yml`: deploys this repo with `w7s-io/w7s-cloud@v1`.
+- `.github/workflows/deploy.yml`: deploys this repo with `w7s-io/w7s-deploy@v1`.
 
 Generated deploy artifacts are ignored by git. The GitHub Actions workflow runs:
 
@@ -22,11 +22,11 @@ before uploading the repo archive to W7S.
 
 ## How The W7S Action Works
 
-The deploy workflow uses `w7s-io/w7s-cloud@v1`:
+The deploy workflow uses `w7s-io/w7s-deploy@v1`:
 
 ```yaml
 - name: Deploy
-  uses: w7s-io/w7s-cloud@v1
+  uses: w7s-io/w7s-deploy@v1
   with:
     token: ${{ github.token }}
     install-command: npm ci
